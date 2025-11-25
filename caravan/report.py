@@ -215,7 +215,7 @@ def generate_plot(impact_data,extent,epicentre,measure,fname,ptype='median'):
     #if measure=='social':
     #    logarithmic=' -Q '
     cmd='psscale -D2.5i/-0.4i/4i/.3ih -Ba1:"{}":{}-C{}_colors.cpt -O >> {}'.format(label,logarithmic,measure,fname)
-    print cmd
+    print(cmd)
     os.system(cmd)
 
     #create pdf
@@ -308,11 +308,11 @@ def report(session_id):
     old_cwd = os.getcwd() #for changing back at the end
     new_cwd = os.path.dirname(os.path.realpath(__file__))+'/static/report/'
     os.chdir(new_cwd)
-    print os.getcwd()
+    print(os.getcwd())
     ###########
     #gather data
     ###########
-    conn = glb.connection(async=True)
+    conn = glb.connection(async_mode=True)
     #--event
     event = conn.fetchall("""SELECT
         se.gid,

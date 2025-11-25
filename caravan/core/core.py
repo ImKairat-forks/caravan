@@ -12,9 +12,6 @@ version. For more information, see http://www.gnu.org/
 
 """
 
-from __future__ import print_function
-
-
 __author__="Riccardo Zaccarelli, PhD (<riccardo(at)gfz-potsdam.de>, <riccardo.zaccarelli(at)gmail.com>)" 
 __date__ ="$Aug 21, 2014 2:41:56 PM$"
 
@@ -138,7 +135,7 @@ def caravan_run(input_event):
         gmpe_func = scenario.gmpe 
         
         #Connect from within the process:
-        conn = globals.connection(async=False)
+        conn = globals.connection(async_mode=False)
         
         scenario_id , isnew = scenario.writetodb(conn)
         

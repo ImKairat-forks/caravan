@@ -20,7 +20,7 @@ version. For more information, see http://www.gnu.org/
 __author__="Riccardo Zaccarelli, PhD (<riccardo(at)gfz-potsdam.de>, <riccardo.zaccarelli(at)gmail.com>)"
 __date__ ="$Jun 13, 2014 3:26:27 PM$"
 
-import urllib
+from urllib.request import urlopen
 from lxml import etree
 #from types import *
 from math import isnan as _isnan #prevents isnan to be displayed in pydoc
@@ -102,11 +102,11 @@ def _read(url_or_etree):
     exceptErr=None
     try:
         root = url_or_etree
-        if isinstance(root, basestring):
+        if isinstance(root, str):
             #if we are passing a string, we might expect exceptions from the catalog server
             #These exceptions are returned as string from the urlopen.
             #Therefore, first read the url (temporarily store it into exceptErr):
-            exceptErr = urllib.urlopen(url_or_etree).read()
+            exceptErr = urlopen(url_or_etree).read()
             #and then parse it. If we got an error (e.g.: too many events) exceptErr (a string) holds the error message therefore 
             #it won't be parsable by the function below:
             root = etree.fromstring(exceptErr) 
@@ -133,7 +133,7 @@ def _read(url_or_etree):
         return (None,None)
     except Exception as e:
         #in this case, return the 
-        if isinstance(exceptErr, basestring):
+        if isinstance(exceptErr, str):
             raise Exception(exceptErr)
         import traceback
         traceback.print_exc()

@@ -20,8 +20,6 @@ Free Software Foundation; either version 2, or (at your option) any later
 version. For more information, see http://www.gnu.org/
 """
 
-from __future__ import print_function
-
 __author__="Riccardo Zaccarelli, PhD <riccardo(at)gfz-potsdam.de, riccardo.zaccarelli(at)gmail.com>"
 __date__ ="$Jun 12, 2014 9:14:21 AM$"
 

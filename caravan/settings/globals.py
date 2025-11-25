@@ -18,18 +18,11 @@ __date__ ="$Oct 28, 2014 12:46:44 PM$"
 
 _DEBUG_=True #SET TO TRUE IF DEVELOPMENT VERSION, TO FALSE OTHERWISE!!!
 
-import sys
-_PY3 = True if sys.version_info.major == 3 else False
+from io import StringIO
 
-if _PY3:
-    from io import StringIO
-    def isstr(var):
-        return isinstance(var, str)
-else:
-    from StringIO import StringIO
-    def isstr(var):
-        return isinstance(var, basestring)
-    
+def isstr(var):
+    return isinstance(var, str)
+
 import user_options as opts
 import globalkeys as gk
 import caravan.dbutils as dbutils
@@ -88,7 +81,7 @@ def fdsncatalogs():
     return ''.join('<a href=# data-value="{0}">{0}</a>'.format(k) for k in cat)
 
 def glbkeys():
-    return {k:v for k,v in gk.__dict__.iteritems() if k[0]!='_'}
+    return {k:v for k,v in gk.__dict__.items() if k[0]!='_'}
 
 def glbkeyss():
     return dumps(glbkeys())
@@ -97,8 +90,8 @@ def imgpath():
     return 'imgs/'
 
 #default connection class:
-def connection(host=opts.DB_HOST, port=opts.DB_PORT, dbname=opts.DB_NAME, user=opts.DB_USER,  password=opts.DB_PSWD, async=opts.DB_ASYNC):
-    return dbutils.Connection(host, port, dbname, user, password, async)
+def connection(host=opts.DB_HOST, port=opts.DB_PORT, dbname=opts.DB_NAME, user=opts.DB_USER,  password=opts.DB_PSWD, async_mode=opts.DB_ASYNC):
+    return dbutils.Connection(host, port, dbname, user, password, async_mode)
 
 #quakelink
 
@@ -273,7 +266,7 @@ params ={
     'parse_opts': {'interval': [min(def_gmpes,key=int),max(def_gmpes,key=int)]},
     'scenario_name':'gmpe_id',
     'html': lambda: " ".join("<a data-value={0:d} data-sourcetype={1:d} data-doc=\"{2}\" >{2}</a>" \
-      .format(idx, g.sourcetype if g.sourcetype or g.sourcetype==0 else "", g.__name__) for idx, g in def_gmpes.iteritems())
+      .format(idx, g.sourcetype if g.sourcetype or g.sourcetype==0 else "", g.__name__) for idx, g in def_gmpes.items())
     },
 
     gk.EID : {
@@ -311,7 +304,7 @@ params ={
     'parse_func': parser.parseint,
     'parse_opts' : {'interval': [min(sof,key=int),max(sof,key=int)]},
     'scenario_name':'fault_style',
-    'html': lambda: " ".join(["<a data-value={0:d} data-doc=\"{1}\">{2}</a>".format(i,gk.SOF, v) for i,v in sof.iteritems()])
+    'html': lambda: " ".join(["<a data-value={0:d} data-doc=\"{1}\">{2}</a>".format(i,gk.SOF, v) for i,v in sof.items()])
     },
 
     gk.GMO: {
@@ -329,7 +322,7 @@ params ={
     'default': tess_ids,
     'parse_func': parser.parseint,
     'parse_opts' : {'dim':[1, len(tessellations)], 'interval':[1,100]},#FIXME: tessellation IDs must be in the 1-100 interval
-    'html': lambda: " ".join(["<a {0} data-value={1:d} data-doc=\"{2}\">{3}</a>".format("class=\"selected\"" if i in tess_ids else "",i, gk.TES, v) for i,v in tessellations.iteritems()])
+    'html': lambda: " ".join(["<a {0} data-value={1:d} data-doc=\"{2}\">{3}</a>".format("class=\"selected\"" if i in tess_ids else "",i, gk.TES, v) for i,v in tessellations.items()])
     },
 
     gk.AOI: {

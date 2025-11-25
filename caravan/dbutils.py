@@ -15,9 +15,6 @@ Free Software Foundation; either version 2, or (at your option) any later
 version. For more information, see http://www.gnu.org/
 
 """
-from __future__ import print_function
-
-
 __author__="Riccardo Zaccarelli, PhD (<riccardo(at)gfz-potsdam.de>, <riccardo.zaccarelli(at)gmail.com>)" 
 __date__ ="$Oct 5, 2014 8:00:00 PM$"
 
@@ -30,7 +27,7 @@ import socket #used to retreive if we are runnign on makalu, see below
 #WARNING: THESE OPTIONS ARE USELESS IF WITHIN CARAVAN APP.=====================
 #SEE FILE user_options.py
 _DEBUG_= 0
-ASYNC = 1
+ASYNC_DEFAULT = 1
 HOST = 'localhost' #if "makalu" == socket.gethostname() else "makalu.gfz-potsdam.de" #'lhotse21.gfz-potsdam.de' #'localhost'
 DBNAME = 'caravan'
 USER = 'postgres'
@@ -44,7 +41,7 @@ def wait(conn):
         See http://initd.org/psycopg/docs/advanced.html#asynchronous-support
         
         Example usage:
-            aconn = psycopg2.connect(database='test', async=1)
+            aconn = psycopg2.connect(database='test', async_=1)
             wait(aconn)
             acurs = aconn.cursor()
             acurs.execute("SELECT pg_sleep(5); SELECT 42;")
@@ -62,15 +59,15 @@ def wait(conn):
         else:
             raise psycopg2.OperationalError("poll() returned %s" % state)
 
-def connect(host=HOST, port=PORT, dbname=DBNAME, user=USER,  password=PSWD, async=ASYNC):
+def connect(host=HOST, port=PORT, dbname=DBNAME, user=USER,  password=PSWD, async_mode=ASYNC_DEFAULT):
     """
         Returns the psycopg connection with given arguments, which default if
         missing to the relative globally defined variables. The returned object
         can be passed to the functions of these module or as psycopg2 connection
     """
     #see http://initd.org/psycopg/docs/advanced.html#asynchronous-support
-    aconn = psycopg2.connect(host=host, port=port, dbname=dbname, user=user,  password=password, async=async)
-    if async:
+    aconn = psycopg2.connect(host=host, port=port, dbname=dbname, user=user,  password=password, async_=async_mode)
+    if async_mode:
         if _DEBUG_:
             print("waiting (async=1)")
         wait(aconn)
@@ -81,7 +78,7 @@ def cursor(connection, operation, parameters=None):
         Shorthand for
             c = connection.cursor()
             c.execute(operation,parameters)
-            wait(c.connection) #only if connection.async
+            wait(c.connection) #only if connection.async_
             return c
         Note also that this method takes care of asynchronous connection by 
         calling the wait function, and blocks
@@ -97,7 +94,7 @@ def cursor(connection, operation, parameters=None):
     if parameters is None:  cursor.execute(operation)
     else: cursor.execute(operation, parameters)
         
-    if cursor.connection.async: #see http://initd.org/psycopg/docs/connection.html#connection.async
+    if cursor.connection.async_: #see http://initd.org/psycopg/docs/connection.html#connection.async
         if _DEBUG_:
             print("waiting (async=1)")
         wait(cursor.connection)
@@ -109,7 +106,7 @@ def execute(connection, operation, parameters=None):
         Shorthand for
             c = connection.cursor()
             c.execute(operation,parameters)
-            wait(c.connection) #only if connection.async
+            wait(c.connection) #only if connection.async_
             c.close()
         Therefore, the operation must NOT be a query operation (e.g., insert/delete is fine, not select)
         Note also that this method takes care of asynchronous connection by 
@@ -157,14 +154,14 @@ class Connection(object):
         If this class is too "hight level" and you know what you are doing, you can always 
         use C by calling Connection.conn
     """
-    def __init__(self, host=HOST, port=PORT, dbname=DBNAME, user=USER,  password=PSWD, async=ASYNC):
+    def __init__(self, host=HOST, port=PORT, dbname=DBNAME, user=USER,  password=PSWD, async_mode=ASYNC_DEFAULT):
 #        self.host = host
 #	 self.port = port
 #        self.async = async
 #        self.password = password
 #        self.dbname = dbname
 #        self.user = user
-        self.conn = connect(host=host, port=port, dbname=dbname, user=user,  password=password, async=async)
+        self.conn = connect(host=host, port=port, dbname=dbname, user=user,  password=password, async_mode=async_mode)
         
     def cursor(self, operation, parameters=None):
         """
@@ -199,7 +196,7 @@ class Connection(object):
         """
             Commits the underlying connection. Does nothing and returns silently if the latter is in async mode
         """
-        if not self.conn.async:
+        if not self.conn.async_:
             self.conn.commit()
             
     def __del__(self):

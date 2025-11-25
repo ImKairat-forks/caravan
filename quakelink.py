@@ -1,7 +1,7 @@
-import sys, json,time, mcerp
+import sys, json, time, mcerp
 
-from urllib2 import HTTPPasswordMgrWithDefaultRealm, HTTPBasicAuthHandler, Request, build_opener
-from urllib import urlencode
+from urllib.request import HTTPPasswordMgrWithDefaultRealm, HTTPBasicAuthHandler, Request, build_opener
+from urllib.parse import urlencode
 
 
 def quakelink(url, params=None, req_type="GET", data=None, headers=None):
@@ -22,7 +22,7 @@ def quakelink(url, params=None, req_type="GET", data=None, headers=None):
 	director = build_opener(*[])
 
 	if req_type in post_req:
-		data = bytes(data)
+		data = data.encode() if isinstance(data, str) else data
 		req = Request(url, headers=headers, data=data)
 	else:
 		req = Request(url, headers=headers)
@@ -85,12 +85,12 @@ if __name__ == "__main__":
 
 				try:
 					run(runinfo)
-				except Exception, e:
-					print "Run-Error for event %s: %s" % (jsonData["eventID"],str(e))
+				except Exception as e:
+					print("Run-Error for event %s: %s" % (jsonData["eventID"],str(e)))
 
 				RUNS[runinfo.session_id()] = runinfo 
 				ret = {'session_id':runinfo.session_id(), 'scenario_id':0}
 			else:
 				ret = {'error': runinfo.errormsg or "Unknown error (please contact the administrator)"}
 
-			print RUNS
+			print(RUNS)

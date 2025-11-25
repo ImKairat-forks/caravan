@@ -55,7 +55,7 @@ def hash(value):
         if t == list or (t == tuple and is_mutable(value, t)):
             len_ = len(value)
             k = [None]*len_ #initialize a list
-            for i in xrange(len_):
+            for i in range(len_):
                 k[i] = convert(value[i])
             return tuple(k)
         elif t == dict:

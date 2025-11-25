@@ -161,11 +161,6 @@
     version. For more information, see http://www.gnu.org/
 """
 
-#Question: is it harmless in python3??
-#We cannot put this import in the if below cause it must be the first statement in the module (argh!)
-from __future__ import print_function #this makes print() also work in python<3
-
-#with the above import, we can define:
 def debug(msg):
     print(msg)
 
@@ -184,32 +179,16 @@ _DEBUG_ = False; #debug variable, as of Juli 2014 it controls whether exceptions
 #Code copied from WebOP:
 
 import sys
-# True if we are running on Python 3.
-PY3 = sys.version_info[0] == 3
+# Caravan now targets Python 3.12+, keep the flag for legacy branches that still
+# check it but always treat it as True.
+PY3 = True
 
 from io import BytesIO
-#pragma: no cover apparently tells coverage to ignore the line to not pollute the reposrts with uneusefu sruff
-#see http://stackoverflow.com/questions/11992448/pragmas-in-python for the question,
-#http://nedbatchelder.com/code/coverage/ (coverage) and
-#http://nedbatchelder.com/code/coverage/excluding.html (excluding code from coverage) for details
-if PY3: # pragma: no cover
-    import http.client as httplib
-    string_class = str
-    from urllib.parse import parse_qsl
-    _range_ = range
-    #integer_class = int,
-    #class_types = type,
-    #text_class = str
-    #long = int
-else:
-    import httplib
-    string_class = basestring
-    from urlparse import parse_qsl
-    _range_ = xrange
-    #integer_class = (int, long)
-    #class_types = (type, types.ClassType)
-    #text_class = unicode
-    #long = long
+import http.client as httplib
+from urllib.parse import parse_qsl
+
+string_class = str
+_range_ = range
 
 try: import simplejson as json #see http://stackoverflow.com/questions/712791/what-are-the-differences-between-json-and-simplejson-python-modules
 except ImportError: import json
@@ -830,7 +809,7 @@ class Response(object):
         # http://bugs.python.org/issue11968
         # The following works also for python 2, so we write the simple line below, 
         # which takes into account items and iteritems differences only, and not str vs unicode differences
-        return list(self.__headers.items()) if PY3 else list(self.__headers.iteritems()) 
+        return list(self.__headers.items())
     
     @headers.setter
     def headers(self, value):
@@ -1110,11 +1089,7 @@ class App(object):
         strlen=0
         if environ["REQUEST_METHOD"] != "HEAD":
             
-            if PY3:
-                from io import StringIO
-            else:
-                from StringIO import StringIO
-                
+            from io import StringIO
             output = StringIO()
             output.write(str(_error_)) #message copied from what I got in in the browser in case of unexpected error
             #traceback.print_exc(file=output)

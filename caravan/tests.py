@@ -17,7 +17,7 @@ import time
 
 def start(msg=None):
     if msg:
-        print msg
+        print(msg)
     return time.time()
     #return time.clock()
     
@@ -40,15 +40,15 @@ def run_test(function, msg=None, iterations=1):
         function()
         (st, millisec) = end(st)
         
-        print "\t%s\t%f" % (st,millisec)
+        print("\t%s\t%f" % (st,millisec))
         #s3.append("\t%d\t%s\t%f" % (iters,st,millisec))
     else:
         st = start(msg)
-        for _ in xrange(iterations):
+        for _ in range(iterations):
             function()
         (st, millisec) = end(st)
         
-        print "\t%s\t%f" % (st,millisec)
+        print("\t%s\t%f" % (st,millisec))
         
 
 if __name__ == "__main__":
@@ -101,5 +101,5 @@ if __name__ == "__main__":
         k+=bins_distance
     a.append(k) #append last
     
-    print "pmin: {:f}, pmax {:f}, bins: {}".format(pmin, pmax, str(a))
+    print("pmin: {:f}, pmax {:f}, bins: {}".format(pmin, pmax, str(a)))
     

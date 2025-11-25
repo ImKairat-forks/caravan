@@ -7,7 +7,6 @@ so it could retrieved by the web interface
 5. Report is sent by mail ... work in progress
 '''
 
-from __future__ import print_function
 import os
 import sys
 import pickle

@@ -58,7 +58,6 @@ version. For more information, see http://www.gnu.org/
 
 """
 
-from __future__ import print_function
 from numpy import isscalar
 
 __author__="Riccardo Zaccarelli, PhD (<riccardo(at)gfz-potsdam.de>, <riccardo.zaccarelli(at)gmail.com>)" 
@@ -66,28 +65,11 @@ __date__ ="$Oct 22, 2014 11:55:47 AM$"
 
 #import json #,re
 from math import isnan #, isinf
+from io import StringIO
 
-import sys
-# This module is standalone, therefore we write PY3 compatibility code here
-PY3 = sys.version_info[0] == 3
-if PY3:
-    def isstring(v):
-        return isinstance(v, str)
-    from io import StringIO
-    #from builtins import round as builtin_round #import default float
-else:
-    def isstring(v):
-        return isinstance(v, basestring)
-    from StringIO import StringIO 
-    #here has been tested that cStringIO StringIO module is "good":
-    #see http://www.skymind.com/~ocrow/python_string/
-    #However, cStringIO does not support seek and truncate, therefore use StringIO
-    #https://docs.python.org/2/library/stringio.html#module-cStringIO
-    range = xrange
-    #from __builtin__ import round as builtin_round #import default float
-    chr = unichr
+def isstring(v):
+    return isinstance(v, str)
 
-#from __builtin__ import map as builtin_map #import default float
 def _apply(val, func):
     """
         Same as map, but val can be also scalar (returns func(val) in that case)

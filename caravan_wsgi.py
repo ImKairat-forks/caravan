@@ -11,13 +11,11 @@ under the terms of the GNU General Public License as published by the
 Free Software Foundation; either version 2, or (at your option) any later
 version. For more information, see http://www.gnu.org/
 """
-from __future__ import print_function
-
 __author__="Riccardo Zaccarelli, PhD <riccardo(at)gfz-potsdam.de, riccardo.zaccarelli(at)gmail.com>"
 __date__ ="$Jun 23, 2014 1:15:27 PM$"
 
 import json, traceback, time, os, sys, re
-from cgi import parse_qs, escape #for parsing get method in main page (address bar)
+from io import StringIO
 
 import caravan.settings.globals as glb
 CARAVAN_DEBUG = glb._DEBUG_; #debug variable, as of Juli 2014 it controls whether exceptions in ResponseHandler should throw the traceback or simply an error message
@@ -62,7 +60,7 @@ def caravan_mainpage(request, response):
     for now. 
     '''
     
-    if request.get and request.get.has_key("id"): 
+    if request.get and "id" in request.get: 
         scenario_hash =request.get["id"][0]
         #scenario_hash ="4888144467514004911"
         #print(scenario_hash) 
@@ -72,7 +70,7 @@ def caravan_mainpage(request, response):
         session_id =None
 
         try: 
-            conn =glb.connection(async=True)
+            conn = glb.connection(async_mode=True)
         
         except Exception as e:
             print(e)
@@ -101,7 +99,7 @@ def caravan_mainpage(request, response):
             for key, value in glb.params.items():
                 val =None
 
-                if value.has_key("scenario_name"): 
+                if "scenario_name" in value: 
                     scenario_name =value["scenario_name"]
 
                     val =scenario[ int( glb.scenario_db_cols[scenario_name] ) -1 ]
@@ -265,7 +263,7 @@ def quakelink_query(request, response):
 
         def esc(s, quote=True): return miniwsgi.escape(s, quote)
 
-        conn = glb.connection(async=True)
+        conn = glb.connection(async_mode=True)
 
         try:
             rows = conn.fetchall("""SELECT name,processing.sessions.gid FORM FROM processing.scenarios as SC
@@ -273,7 +271,7 @@ def quakelink_query(request, response):
             processing.sessions ON (processing.sessions.scenario_id = SC.gid)
         WHERE
         TRIM(SC.name) <> ''""",())
-        except Exception, e:
+        except Exception as e:
             print(e)
 
         conn.close()
@@ -319,7 +317,7 @@ def query_quakelink_data(request, response):
 
         def esc(s, quote=True): return miniwsgi.escape(s, quote)
 
-        conn = glb.connection(async=True)
+        conn = glb.connection(async_mode=True)
 
         try:
             rows = conn.fetchall("""SELECT name,processing.sessions.gid FORM FROM processing.scenarios as SC
@@ -327,7 +325,7 @@ def query_quakelink_data(request, response):
             processing.sessions ON (processing.sessions.scenario_id = SC.gid)
         WHERE
         TRIM(SC.name) <> '' AND processing.sessions.gid > %s""",(jsonData['session_id'],))
-        except Exception, e:
+        except Exception as e:
             print(e)
             traceback.print_exc()
 
@@ -450,7 +448,7 @@ def query_simulation_progress(request, response):
             session_id = event['session_id']
             fat_msg = ""
             try:
-                conn = glb.connection(async=True)
+                conn = glb.connection(async_mode=True)
                 data = conn.fetchall("""select sum(est_fatalities[1]),sum(est_fatalities[2]) from risk.social_conseq where session_id=%s; """,(session_id,))
                 conn.close()
                 min_fat=data[0][0]
@@ -478,7 +476,7 @@ def query_simulation_data(request, response):
     event = request.json
     session_id = event['session_id']
     #print("session id"+str(session_id))
-    conn = glb.connection(async=True)
+    conn = glb.connection(async_mode=True)
     #query:
     #note: ::json casts as json, not as jason-formatted string
     #::double precision is NECESSARY as it returns a json convertible value, otherwise array alone returns python decimals
@@ -627,7 +625,6 @@ def set_mtime(file, files):
     if mt is None: return
     os.utime(file, (os.path.getatime(file), mt))
 
-from StringIO import StringIO #needs update to Python3!!!!
 def create_main_page(): #FIXME: check compatibility with io in python3
 
     source = "caravan/static/index_template.html"
@@ -766,11 +763,11 @@ def create_dict_js(): #FIXME: check compatibility with io in python3
 
 
 def get_tesselations():
-    conn = glb.connection(async=True)
+    conn = glb.connection(async_mode=True)
 
     try:
         rows = conn.fetchall("""SELECT gid, name FROM exposure.tessellations""",())
-    except Exception, e:
+    except Exception as e:
         print(e)
 
     conn.close()
@@ -784,7 +781,7 @@ def get_tesselations():
     return {
     'default': tess_ids,
     'parse_opts' : {'dim':[1, len(tessellations)], 'interval':[1, len(tessellations)]},
-    'html': lambda: " ".join(["<a {0} data-value={1:d} data-doc=\"{2}\">{3}</a>".format("class=\"selected\"" if i in tess_ids else "",i, gk.TES, v) for i,v in tessellations.iteritems()])
+    'html': lambda: " ".join(["<a {0} data-value={1:d} data-doc=\"{2}\">{3}</a>".format("class=\"selected\"" if i in tess_ids else "",i, gk.TES, v) for i,v in tessellations.items()])
     }
 
 #execute files:

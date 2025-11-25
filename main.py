@@ -2,8 +2,6 @@
 # To change this template file, choose Tools | Templates
 # and open the template in the editor.
 
-from __future__ import print_function
-
 __author__="Riccardo Zaccarelli, PhD (<riccardo(at)gfz-potsdam.de>, <riccardo.zaccarelli(at)gmail.com>)"
 __date__ ="$Jan 12, 2015 5:32:51 PM$"
 

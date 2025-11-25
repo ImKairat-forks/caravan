@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "caravan"
+version = "0.1.0"
+description = "CARAVAN seismic risk assessment toolkit"
+readme = "README.md"
+license = { file = "licence.txt" }
+requires-python = ">=3.12"
+authors = [
+  { name = "GFZ Potsdam" },
+  { name = "Riccardo Zaccarelli" }
+]
+keywords = ["seismic", "risk", "gmt", "gmpe", "hazard"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: GNU General Public License v2 or later (GPLv2+)",
+  "Operating System :: POSIX :: Linux",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: GIS",
+]
+dependencies = [
+  "cycler>=0.12.1",
+  "lxml>=5.2.1",
+  "matplotlib>=3.8.4",
+  "mcerp>=0.12",
+  "numpy>=1.26.4,<3.0",
+  "psycopg2-binary>=2.9.9",
+  "pyparsing>=3.1.4",
+  "python-dateutil>=2.9.0.post0",
+  "pytz>=2024.1",
+  "scipy>=1.11.4",
+  "pylatex>=1.4.1",
+  "shapely>=2.0.4"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "ruff>=0.6",
+  "mypy>=1.11",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["caravan*"]
+
+[tool.uv]
+package = true
+

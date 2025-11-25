@@ -13,7 +13,7 @@ class postgresql:
         # TO CLOSE A STRING WHEN __del__ IS INVOKED
         self.__cur = None #SAME REASON, OTHERWISE WE MIGHT NOT HAVE THE FIELD
         try:
-            self.__conn = psycopg2.connect(conn, async=1)
+            self.__conn = psycopg2.connect(conn, async_=1)
         except Exception as e:
             raise e #psycopg2.InterfaceError('Could not connect to database!')
 

@@ -57,16 +57,18 @@ class Reader():
 				return 1
 
 			def __getitem__(self, key):
-				if isinstance(key, basestring):
+				if isinstance(key, str):
 					return self._attrs.get(key,None)
 				else:
 					return [self][key]
 
 			def __contains__(self, name):
-				return self._attrs.has_key(name)
+				return name in self._attrs
 
-			def __nonzero__(self):
+			def __bool__(self):
 				return bool(self._attrs or self.data)
+
+			__nonzero__ = __bool__
 
 			def __getattr__(self, name):
 				if name.startswith('__'):
@@ -132,7 +134,7 @@ class Reader():
 				self.text_parts.append(content)
 
 		builder = TreeBuilder()
-		if isinstance(src,basestring):
+		if isinstance(src,str):
 			xml.sax.parseString(src, builder)
 		else:
 			xml.sax.parse(src, builder)
@@ -194,7 +196,7 @@ class Reader():
 		ctx['Time'] = date(qmldate(org.time.value))
 		ctx['Latitude'] = org.latitude.value
 		ctx['Longitude'] = org.longitude.value
- 		ctx['Depth'] = "%.0f" % float(org.depth.value)
+		ctx['Depth'] = "%.0f" % float(org.depth.value)
 		ctx['Magnitude'] = "%.1f" % float(mag.magnitude.value)
 		ctx['EventId'] = evt.publicID
 

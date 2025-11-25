@@ -138,7 +138,7 @@ class loss:
         est_fat_perc = dist.percentile([0.05,0.95]) #5th and 95th percentiles
         est_fat = [v for v in est_fat_perc]
         fatalities_prob_dist =[v for v in glb.discretepdf(dist, fat_labels)]
-	fatalities_prob_dist.append(dist.percentile(0.5) if isinstance(dist, mcerp.UncertainFunction) else dist)
+        fatalities_prob_dist.append(dist.percentile(0.5) if isinstance(dist, mcerp.UncertainFunction) else dist)
         #fatalities_prob_dist.append(np.percentile(self.__fat._mcpts,0.5).astype(int))
         exc ='INSERT INTO risk.social_conseq (session_id, scenario_id, geocell_id, target_id, est_fatalities, fatalities_prob_dist) VALUES (%s, %s, %s, %s, %s, %s)'
         values = (self.__session_id, self.__scenario_id, self.__geocell_id, self.__target_id, est_fat, fatalities_prob_dist)
